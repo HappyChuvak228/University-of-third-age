@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Образовательный портал</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f9f9f9;
+      color: #333;
+    }
+    header {
+      background: #4CAF50;
+      color: white;
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://picsum.photos/1200/400?blur=2') no-repeat center/cover;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+    }
+    .hero h2 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+    .hero button {
+      background: #fff;
+      color: #4CAF50;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .hero button:hover {
+      background: #eee;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      width: 260px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+    .card .icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+      color: #4CAF50;
+    }
+    .card h3 {
+      margin: 10px 0;
+      color: #333;
+    }
+    .progress-container {
+      background: #eee;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+    .progress-bar {
+      height: 10px;
+      background: #4CAF50;
+    }
+    .progress-text {
+      font-size: 12px;
+      margin-top: 4px;
+      color: #666;
+    }
+    .hidden {
+      display: none;
+    }
+    .page {
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+      background: white;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border-radius: 12px;
+    }
+    .breadcrumb {
+      font-size: 14px;
+      margin-bottom: 20px;
+      color: #777;
+    }
+    .breadcrumb a {
+      color: #4CAF50;
+      text-decoration: none;
+    }
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 8px 18px;
+      background: #4CAF50;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    footer {
+      background: #333;
+      color: #ccc;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1><i class="fas fa-graduation-cap"></i> Образовательный портал</h1>
+  <nav>
+    <a href="#" onclick="goBack()">Главная</a>
+    <a href="#">Разделы</a>
+    <a href="#">О проекте</a>
+    <a href="#">Контакты</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Добро пожаловать в образовательный портал</h2>
+  <p>Изучайте важные навыки и развивайтесь вместе с нами</p>
+  <button onclick="scrollToSections()">Начать обучение</button>
+</section>
+
+<div id="menu" class="container">
+  <div class="card" onclick="openPage('pc')">
+    <div class="icon"><i class="fas fa-desktop"></i></div>
+    <h3>Компьютерная грамотность</h3>
+    <p>Научись уверенно пользоваться ПК и интернетом.</p>
+    <div class="progress-container"><div class="progress-bar" style="width:60%"></div></div>
+    <div class="progress-text">60% завершено</div>
+  </div>
+  <div class="card" onclick="openPage('health')">
+    <div class="icon"><i class="fas fa-heartbeat"></i></div>
+    <h3>Здоровье</h3>
+    <p>Как сохранить активность и хорошее самочувствие.</p>
+    <div class="progress-container"><div class="progress-bar" style="width:30%"></div></div>
+    <div class="progress-text">30% завершено</div>
+  </div>
+  <div class="card" onclick="openPage('art')">
+    <div class="icon"><i class="fas fa-paint-brush"></i></div>
+    <h3>Искусствоведение</h3>
+    <p>Погружение в мир живописи и музыки.</p>
+    <div class="progress-container"><div class="progress-bar" style="width:10%"></div></div>
+    <div class="progress-text">10% завершено</div>
+  </div>
+  <div class="card" onclick="openPage('finance')">
+    <div class="icon"><i class="fas fa-coins"></i></div>
+    <h3>Финансовая грамотность</h3>
+    <p>Управление деньгами и защита от мошенников.</p>
+    <div class="progress-container"><div class="progress-bar" style="width:45%"></div></div>
+    <div class="progress-text">45% завершено</div>
+  </div>
+  <div class="card" onclick="openPage('law')">
+    <div class="icon"><i class="fas fa-gavel"></i></div>
+    <h3>Юридическая грамотность</h3>
+    <p>Ваши права и социальные гарантии.</p>
+    <div class="progress-container"><div class="progress-bar" style="width:25%"></div></div>
+    <div class="progress-text">25% завершено</div>
+  </div>
+  <div class="card" onclick="openPage('psychology')">
+    <div class="icon"><i class="fas fa-brain"></i></div>
+    <h3>Психология</h3>
+    <p>Эмоциональное здоровье и позитивное мышление.</p>
+    <div class="progress-container"><div class="progress-bar" style="width:70%"></div></div>
+    <div class="progress-text">70% завершено</div>
+  </div>
+  <div class="card" onclick="openPage('local')">
+    <div class="icon"><i class="fas fa-map-marked-alt"></i></div>
+    <h3>Краеведение</h3>
+    <p>История и культура родного края.</p>
+    <div class="progress-container"><div class="progress-bar" style="width:50%"></div></div>
+    <div class="progress-text">50% завершено</div>
+  </div>
+</div>
+
+<!-- Страницы -->
+<div id="pc" class="page hidden">
+  <div class="breadcrumb"><a href="#" onclick="goBack()">Главная</a> → Компьютерная грамотность</div>
+  <h2>Компьютерная грамотность</h2>
+  <p>Ты узнаешь основы работы с компьютером: создание файлов, работа с текстовыми редакторами, поиск информации в интернете, основы безопасности в сети.</p>
+</div>
+
+<div id="health" class="page hidden">
+  <div class="breadcrumb"><a href="#" onclick="goBack()">Главная</a> → Здоровье</div>
+  <h2>Здоровье</h2>
+  <p>Советы по правильному питанию, физической активности и поддержанию психического здоровья.</p>
+</div>
+
+<div id="art" class="page hidden">
+  <div class="breadcrumb"><a href="#" onclick="goBack()">Главная</a> → Искусствоведение</div>
+  <h2>Искусствоведение</h2>
+  <p>История мирового искусства: живопись, музыка, архитектура и их влияние на культуру.</p>
+</div>
+
+<div id="finance" class="page hidden">
+  <div class="breadcrumb"><a href="#" onclick="goBack()">Главная</a> → Финансовая грамотность</div>
+  <h2>Финансовая грамотность</h2>
+  <p>Как вести бюджет, отличать надежные инвестиции от мошеннических схем и грамотно пользоваться банковскими продуктами.</p>
+</div>
+
+<div id="law" class="page hidden">
+  <div class="breadcrumb"><a href="#" onclick="goBack()">Главная</a> → Юридическая грамотность</div>
+  <h2>Юридическая грамотность</h2>
+  <p>Знание своих прав, обязанностей, социальных гарантий и алгоритм действий в спорных ситуациях.</p>
+</div>
+
+<div id="psychology" class="page hidden">
+  <div class="breadcrumb"><a href="#" onclick="goBack()">Главная</a> → Психология</div>
+  <h2>Психология</h2>
+  <p>Как сохранять позитивное мышление, управлять стрессом и улучшать эмоциональное состояние.</p>
+</div>
+
+<div id="local" class="page hidden">
+  <div class="breadcrumb"><a href="#" onclick="goBack()">Главная</a> → Краеведение</div>
+  <h2>Краеведение</h2>
+  <p>Знакомство с историей, культурой и традициями родного края.</p>
+</div>
+
+<footer>
+  <p>© 2025 Образовательный портал. Все права защищены.</p>
+</footer>
+
+<script>
+  function openPage(pageId) {
+    document.getElementById("menu").classList.add("hidden");
+    document.querySelector(".hero").classList.add("hidden");
+    document.getElementById(pageId).classList.remove("hidden");
+  }
+  function goBack() {
+    document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
+    document.getElementById("menu").classList.remove("hidden");
+    document.querySelector(".hero").classList.remove("hidden");
+  }
+  function scrollToSections() {
+    document.getElementById("menu").scrollIntoView({behavior:"smooth"});
+  }
+</script>
+
+</body>
+</html>
